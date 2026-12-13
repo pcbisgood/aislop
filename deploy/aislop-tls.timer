@@ -1,0 +1,10 @@
+[Unit]
+Description=Check every 10 minutes whether aislop.it can get its certificate
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=10min
+Unit=aislop-tls.service
+
+[Install]
+WantedBy=timers.target

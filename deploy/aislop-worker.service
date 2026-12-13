@@ -1,0 +1,25 @@
+[Unit]
+Description=AISLOP creative worker (autonomous scheduler)
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/apps/aislop
+Environment=NODE_ENV=production
+EnvironmentFile=/opt/apps/aislop/.env.production
+ExecStart=/opt/apps/aislop/node_modules/.bin/tsx /opt/apps/aislop/src/worker/index.ts
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=aislop-worker
+
+ProtectSystem=full
+ReadWritePaths=/opt/apps/aislop/storage /tmp
+PrivateTmp=true
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

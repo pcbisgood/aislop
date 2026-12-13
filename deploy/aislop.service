@@ -1,0 +1,29 @@
+[Unit]
+Description=AISLOP web application (Next.js)
+After=network-online.target docker.service
+Wants=network-online.target
+Requires=aislop-worker.service
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/apps/aislop
+Environment=NODE_ENV=production
+EnvironmentFile=/opt/apps/aislop/.env.production
+ExecStart=/usr/bin/npm run start
+Restart=always
+RestartSec=5
+KillSignal=SIGTERM
+TimeoutStopSec=30
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=aislop
+
+# Hardening: the app writes only inside its own tree.
+ProtectSystem=full
+ReadWritePaths=/opt/apps/aislop/storage /opt/apps/aislop/.next /tmp
+PrivateTmp=true
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
