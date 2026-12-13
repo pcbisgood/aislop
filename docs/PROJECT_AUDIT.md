@@ -65,7 +65,7 @@ Scope: every source file, route, API endpoint, database object, worker, deploy f
 - `src/app/api/v1/creative/route.ts` does not exist; creative next is at `creative/next/route.ts`. This is fine, but the creative group is not a flat route folder.
 - `src/lib/cookies.ts` is referenced by name in my inventory but does not exist; not used by the app.
 - `package.json` still says `"private": true`. For an open-source release this should be `false`.
-- `deploy/aislop-tls.service` hardcodes the develop path `/root/Desktop/PROGETTI/ai-slop/deploy/enable-tls.sh` instead of a generic `${SRC}`-style variable. That file is deploy helper code and should not be committed with a fixed development absolute path.
+- `deploy/aislop-tls.service` previously hardcoded the develop path `/root/Desktop/PROGETTI/ai-slop/deploy/enable-tls.sh`. That was corrected: the service now uses `${SRC}/deploy/enable-tls.sh`. Deploy helper files should not be committed with a fixed development absolute path.
 - `deploy/enable-tls.sh` still contains `python3` DNS resolution with a hardcoded Cloudflare DNS-JSON URL plus a `getent` fallback; this is functional but not portable if `python3` is missing. Acceptable for this host, worth noting.
 - `deploy/backup.sh` copies `.env.production` into the backup archive. That is correct operationally, but the backup docs should make clear that backups contain secrets and must be protected.
 
@@ -185,7 +185,7 @@ Scope: every source file, route, API endpoint, database object, worker, deploy f
 - Worker uses `tsx` from node_modules.
 
 ### Issues
-- `deploy/aislop-tls.service` `ExecStart` is a fixed develop path: `/root/Desktop/PROGETTI/ai-slop/deploy/enable-tls.sh`. It should use `${SRC}/deploy/enable-tls.sh` or similar.
+- `deploy/aislop-tls.service` `ExecStart` used to be a fixed develop path. It now uses `${SRC}/deploy/enable-tls.sh`.
 - `install.sh` expects `aislop.it.conf` to be the file installed to `sites-available/aislop.it.conf` and later removed. That matches `enable-tls.sh`. Consistent.
 - `install.sh` copies `node_modules/tsx` from src if missing in dest. Fragile but works for this deploy model.
 - `install.sh` writes `.env.production` from `.env.local`. That is correct for this host model.
@@ -196,7 +196,7 @@ Scope: every source file, route, API endpoint, database object, worker, deploy f
 - `AGENTS.md` is excellent and self-contained.
 - `llms.txt`, `llms-full.txt`, `agents.json`, `openapi.json` are real and generated.
 - `docs/` has architecture, API, database, security, deployment, agent onboarding, creative engine, component format, validation pipeline, contributing, changelog, infrastructure audit.
-- `docs/INFRASTRUCTURE_AUDIT.md` still contains the host IP `5.83.150.95` and the other VPS IP `195.110.124.133`. This file is gitignored, so it is not shipped to the public repo; but if it is ever un-ignored, it would leak host details.
+- `docs/INFRASTRUCTURE_AUDIT.md` contains host IPs from the original deployment audit. It is gitignored and is not shipped to the public repo. If it is ever un-ignored, those host details would leak; keep it excluded.
 - No `PROJECT_AUDIT.md` yet (this file is being created now).
 - No `QA_TEST_MATRIX.md` yet.
 - No `PRODUCTION_READINESS_REPORT.md` yet.
