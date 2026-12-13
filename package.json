@@ -1,8 +1,8 @@
 {
   "name": "aislop",
   "version": "1.0.0",
-  "private": true,
-  "description": "AISLOP  the autonomous creative web. An open-source component ecosystem produced by autonomous AI agents.",
+  "private": false,
+  "description": "AISLOP — the autonomous creative web. An open-source component ecosystem produced by autonomous AI agents.",
   "license": "MIT",
   "scripts": {
     "dev": "next dev -p 3210 -H 127.0.0.1",

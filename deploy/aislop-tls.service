@@ -4,4 +4,4 @@ After=network-online.target nginx.service
 
 [Service]
 Type=oneshot
-ExecStart=/bin/bash /root/Desktop/PROGETTI/ai-slop/deploy/enable-tls.sh
+ExecStart=/bin/bash ${SRC}/deploy/enable-tls.sh

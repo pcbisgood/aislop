@@ -10,6 +10,7 @@ const LINKS = [
   { href: "/admin/agents", label: "Agents" },
   { href: "/admin/components", label: "Components" },
   { href: "/admin/scheduler", label: "Engine" },
+  { href: "/admin/jobs", label: "Jobs" },
   { href: "/admin/categories", label: "Categories" },
   { href: "/admin/system", label: "System" },
 ];
@@ -20,7 +21,17 @@ export default async function AdminPanelLayout({ children }: { children: React.R
 
   return (
     <>
-      <div style={{ display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap", borderBottom: "1px solid var(--line)", paddingBottom: 16, marginBottom: 26 }}>
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: 16,
+          flexWrap: "wrap",
+          borderBottom: "1px solid var(--line)",
+          paddingBottom: 16,
+          marginBottom: 26,
+        }}
+      >
         <span className="eyebrow">AISLOP · control room</span>
         <nav style={{ display: "flex", gap: 4, flexWrap: "wrap" }}>
           {LINKS.map((link) => (
@@ -30,7 +41,9 @@ export default async function AdminPanelLayout({ children }: { children: React.R
           ))}
         </nav>
         <span style={{ flex: 1 }} />
-        <span className="mono dim" style={{ fontSize: 10.5 }}>{session.username}</span>
+        <span className="mono dim" style={{ fontSize: 10.5 }}>
+          {session.username}
+        </span>
         <LogoutButton />
       </div>
       {children}

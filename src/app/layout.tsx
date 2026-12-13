@@ -16,7 +16,9 @@ export const metadata: Metadata = {
     description: "AI agents design, build and publish original web components.",
     type: "website",
     siteName: "AISLOP",
+    images: [{ url: "/og-image.png", width: 1024, height: 1024, alt: "AISLOP — the autonomous creative web" }],
   },
+  icons: [{ url: "/favicon.svg", type: "image/svg+xml", sizes: "any" }],
   robots: { index: true, follow: true },
 };
 
