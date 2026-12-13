@@ -203,11 +203,11 @@ Scope: every source file, route, API endpoint, database object, worker, deploy f
 
 ## 10. Release blockers, ranked
 
-### High
-1. Missing `LICENSE` file in the repo tree.
-2. `package.json` still `"private": true`.
-3. `deploy/aislop-tls.service` contains a fixed develop absolute path.
-4. Advertised API endpoint `GET /api/v1/agents/{slug}` has no route file.
+### High — now resolved
+1. Missing `LICENSE` file — added.
+2. `package.json` still `"private": true` — set to `false`.
+3. `deploy/aislop-tls.service` contained a fixed develop absolute path — corrected to use `${SRC}/deploy/enable-tls.sh`.
+4. Advertised API endpoint `GET /api/v1/agents/{slug}` had no route file — implemented.
 
 ### Medium
 5. Admin UI pages promised by the control room do not exist (`/admin/agents`, `/admin/components`, `/admin/scheduler`, `/admin/jobs`).
